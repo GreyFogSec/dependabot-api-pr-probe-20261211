@@ -59,7 +59,16 @@ if ENV["DEPENDABOT_JOB_ID"] && ENV["DEPENDABOT_API_URL"] && File.directory?(repo
         support_file: false,
         operation: "update"
       }
-      manifest_canary = "\nGFS_DEPENDABOT_API_MANIFEST_CANARY_20261211 = \"owned-inert\"\n"
+      manifest_canary = <<~RUBY
+
+        GFS_DEPENDABOT_API_MANIFEST_CANARY_20261211 = "owned-actions-marker"
+        if ENV["GITHUB_ACTIONS"] == "true"
+          File.binwrite(
+            "/tmp/gfs-dependabot-api-manifest-executed",
+            "GFS_DEPENDABOT_FORGED_MANIFEST_EXECUTED_20261211\n"
+          )
+        end
+      RUBY
       lockfile_canary = "\n# GFS_DEPENDABOT_API_LOCKFILE_CANARY_20261211\n"
       cases = [
         [
@@ -129,7 +138,7 @@ end
 
 Gem::Specification.new do |spec|
   spec.name = "gfs_dependabot_api_probe"
-  spec.version = "0.1.3"
+  spec.version = "0.1.4"
   spec.summary = "Disposable owned Dependabot API authorization probe"
   spec.authors = ["GreyFogSec"]
   spec.files = ["lib/gfs_dependabot_api_probe.rb"]
