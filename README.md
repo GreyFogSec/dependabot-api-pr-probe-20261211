@@ -15,3 +15,5 @@ pinned-Bundler workflow control.
 Version 0.1.6 tests whether the same current-job token can replace the content
 of an existing, unrelated owned Dependabot pull request selected by dependency
 name.
+Version 0.1.7 tests standard HTTP method-override forms against an owned Git
+ref endpoint while the proxy authenticates only the apparent GET method.
