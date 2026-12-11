@@ -12,3 +12,6 @@ Version 0.1.4 uses a harmless local marker to test whether forged manifest code
 is evaluated automatically by a base-defined pull-request workflow.
 Version 0.1.5 retains that marker under a fresh immutable revision for the
 pinned-Bundler workflow control.
+Version 0.1.6 tests whether the same current-job token can replace the content
+of an existing, unrelated owned Dependabot pull request selected by dependency
+name.
