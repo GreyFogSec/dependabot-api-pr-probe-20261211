@@ -6,3 +6,5 @@ Version 0.1.1 submits one unrelated owned canary file through the current job's
 credential-brokering proxy and records only status/digest evidence.
 Version 0.1.2 runs a bounded file-identity parser matrix and stops at the first
 accepted mutation.
+Version 0.1.3 tests whether an authorized dependency filename still permits
+attacker-chosen content, followed by an exact legitimate update control.
